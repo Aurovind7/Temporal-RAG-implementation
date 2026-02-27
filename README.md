@@ -63,6 +63,15 @@ Outputs structured evidence including:
 
 ---
 
+## Evaluation Dimensions
+
+- Contradiction detection precision  
+- Retrieval recall for temporal evidence  
+- Reasoning trace fidelity  
+- Hallucination suppression rate
+
+---
+
 ## Inference Philosophy
 
 Chronos Audit follows a violation-driven reasoning paradigm:
