@@ -1,23 +1,92 @@
-# Temporal-RAG-implementation
+# Chronos Audit: Temporal Consistency Reasoning Engine
 
-Chronos-Audit is a time-aware forensic reasoning engine for verifying narrative
-consistency between hypothetical backstory claims and long-form fictional texts.
+Chronos Audit is a time-aware verification framework designed to evaluate narrative claims against long-form textual sources.  
+The system retrieves temporally relevant evidence and performs constraint-based reasoning to determine whether a claim is supported, contradicted, or unresolvable.
 
-Unlike traditional QA or fact-checking systems, Chronos-Audit treats silence as
-non-contradiction and rejects claims only when explicit textual or physical
-constraints are violated.
+---
 
-## Key Features
+## Problem Formulation
 
-- Query-centric temporal reasoning (T^q)
-- Hybrid sparse + dense retrieval
-- Cross-encoder reranking
-- Conservative tabula-rasa judgment
-- Scalable ingestion via Pathway
-- Grounded forensic evidence dossiers
+Given a claim containing implicit temporal structure and a corpus of narrative text, the task is to determine whether the claim violates explicit textual or physical constraints.
 
-## Setup
+The system adopts a conservative inference policy:
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env
+- Silence is treated as non-contradiction  
+- Rejection occurs only under explicit violation  
+- Evidence must be grounded in text
+
+---
+
+## System Architecture
+
+```
+Claim → Hybrid Retrieval → Cross-Encoder Reranking → Temporal Reasoner → Evidence Dossier
+```
+
+---
+
+## Core Components
+
+### Hybrid Retrieval
+
+Combines sparse and dense retrieval to maximize recall of temporally relevant passages.
+
+### Cross-Encoder Reranking
+
+A semantic reranker prioritizes passages most relevant to claim validation.
+
+### Temporal Reasoner
+
+The reasoning module evaluates:
+
+- Event ordering  
+- Duration constraints  
+- Physical feasibility  
+- Narrative continuity
+
+### Evidence Dossier Generator
+
+Outputs structured evidence including:
+
+- Supporting passages  
+- Contradiction evidence  
+- Reasoning trace
+
+---
+
+## Failure Modes
+
+- Incomplete retrieval leading to false neutrality  
+- Ambiguous temporal expressions  
+- Narrative compression artifacts  
+- Cross-document temporal drift
+
+---
+
+## Inference Philosophy
+
+Chronos Audit follows a violation-driven reasoning paradigm:
+
+- Absence of evidence is not treated as evidence of absence  
+- Claims are rejected only under explicit contradiction  
+- Reasoning remains grounded in retrieved text
+
+---
+
+## Implementation Highlights
+
+- Query-centric temporal reasoning formulation  
+- Scalable ingestion pipeline using Pathway  
+- Hybrid sparse + dense retrieval  
+- Cross-encoder semantic ranking  
+- Conservative tabula-rasa evaluation policy
+
+---
+
+## Potential Extensions
+
+- Probabilistic temporal reasoning  
+- Causal graph modeling  
+- Uncertainty-aware claim scoring  
+- Multi-document event fusion  
+- Reinforcement learning retrieval refinement
